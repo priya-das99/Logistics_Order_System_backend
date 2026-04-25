@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Order Management System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+
+        .card h2 {
+            color: #2d3748;
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .card h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(113, 128, 150, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(113, 128, 150, 0.6);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        th {
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: white;
+            border: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        tbody tr {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        tbody tr:nth-child(1) { animation-delay: 0.05s; }
+        tbody tr:nth-child(2) { animation-delay: 0.1s; }
+        tbody tr:nth-child(3) { animation-delay: 0.15s; }
+        tbody tr:nth-child(4) { animation-delay: 0.2s; }
+        tbody tr:nth-child(5) { animation-delay: 0.25s; }
+
+        tbody tr:hover {
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            transform: scale(1.01);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .status-CREATED { 
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+        }
+        .status-PICKED_UP { 
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            color: white;
+        }
+        .status-IN_TRANSIT { 
+            background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);
+            color: white;
+        }
+        .status-OUT_FOR_DELIVERY { 
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+        }
+        .status-DELIVERED { 
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+        .status-CANCELLED { 
+            background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 850px;
+            margin: 50px auto;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+            animation: modalSlideIn 0.4s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            border: none;
+            padding: 0;
+        }
+
+        .close-btn {
+            font-size: 28px;
+            color: #718096;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: #2d3748;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .detail-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .detail-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: #667eea;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding-left: 25px;
+            animation: slideInLeft 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+            75%, 100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .timeline-status {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .timeline-time {
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+
+        .timeline-remarks {
+            font-size: 14px;
+            color: #4a5568;
+            font-style: italic;
+        }
+
+        .alert {
+            padding: 18px 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: slideInDown 0.4s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            border-left: 5px solid #22543d;
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+            border-left: 5px solid #742a2a;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #718096;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .empty-state-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .order-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📦 Logistics Order Management System</h1>
+            <p>Admin Dashboard - Manage orders, track shipments, and update delivery status</p>
+        </div>
+
+        <!-- Alerts -->
+        <div id="successAlert" class="alert alert-success"></div>
+        <div id="errorAlert" class="alert alert-error"></div>
+
+        <!-- Create Order Form -->
+        <div class="card">
+            <h2>Create New Order</h2>
+            <form id="createOrderForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerName">Customer Name *</label>
+                        <input type="text" id="customerName" required minlength="2" maxlength="100" 
+                               placeholder="Enter customer name">
+                    </div>
+                    <div class="form-group">
+                        <label for="pickupAddress">Pickup Address *</label>
+                        <input type="text" id="pickupAddress" required maxlength="500" 
+                               placeholder="Enter pickup address">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="deliveryAddress">Delivery Address *</label>
+                    <input type="text" id="deliveryAddress" required maxlength="500" 
+                           placeholder="Enter delivery address">
+                </div>
+                <button type="submit" class="btn btn-primary">Create Order</button>
+            </form>
+        </div>
+
+        <!-- Orders List -->
+        <div class="card">
+            <h2>All Orders</h2>
+            <div id="ordersLoading" class="loading">Loading orders...</div>
+            <div id="ordersEmpty" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">📭</div>
+                <h3>No Orders Yet</h3>
+                <p>Create your first order using the form above</p>
+            </div>
+            <div id="ordersTable" class="table-container" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order Number</th>
+                            <th>Customer Name</th>
+                            <th>Pickup Address</th>
+                            <th>Delivery Address</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+
+            <div class="order-details" id="orderDetailsContent">
+                <!-- Order details will be inserted here -->
+            </div>
+
+            <h3 style="margin-bottom: 20px; color: #2d3748;">Update Status</h3>
+            <form id="updateStatusForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newStatus">New Status *</label>
+                        <select id="newStatus" required>
+                            <option value="">Select new status...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="remarks">Remarks</label>
+                        <input type="text" id="remarks" maxlength="1000" 
+                               placeholder="Optional remarks">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Update Status</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal()" 
+                        style="margin-left: 10px;">Cancel</button>
+            </form>
+
+            <h3 style="margin: 30px 0 20px; color: #2d3748;">Status History</h3>
+            <div id="statusHistoryContent" class="timeline">
+                <!-- Status history will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Use relative URL since frontend is served by same backend
+        const API_BASE_URL = '/api/orders';
+        let currentOrderId = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadOrders();
+            
+            document.getElementById('createOrderForm').addEventListener('submit', createOrder);
+            document.getElementById('updateStatusForm').addEventListener('submit', updateStatus);
+        });
+
+        // Show alert
+        function showAlert(message, type = 'success') {
+            const alertId = type === 'success' ? 'successAlert' : 'errorAlert';
+            const alert = document.getElementById(alertId);
+            alert.textContent = message;
+            alert.style.display = 'block';
+            
+            // Scroll to top to see alert
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 6000);
+        }
+
+        // Create Order
+        async function createOrder(e) {
+            e.preventDefault();
+            
+            const data = {
+                customerName: document.getElementById('customerName').value,
+                pickupAddress: document.getElementById('pickupAddress').value,
+                deliveryAddress: document.getElementById('deliveryAddress').value
+            };
+
+            try {
+                const response = await fetch(API_BASE_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to create order');
+                }
+
+                const order = await response.json();
+                showAlert(`Order ${order.orderNumber} created successfully!`, 'success');
+                document.getElementById('createOrderForm').reset();
+                loadOrders();
+            } catch (error) {
+                showAlert(error.message, 'error');
+            }
+        }
+
+        // Load Orders
+        async function loadOrders() {
+            const loading = document.getElementById('ordersLoading');
+            const empty = document.getElementById('ordersEmpty');
+            const table = document.getElementById('ordersTable');
+            const tbody = document.getElementById('ordersTableBody');
+
+            loading.style.display = 'block';
+            empty.style.display = 'none';
+            table.style.display = 'none';
+
+            try {
+                const response = await fetch(API_BASE_URL);
+                const orders = await response.json();
+
+                loading.style.display = 'none';
+
+                if (orders.length === 0) {
+                    empty.style.display = 'block';
+                    return;
+                }
+
+                table.style.display = 'block';
+                tbody.innerHTML = orders.map(order => `
+                    <tr onclick="viewOrder(${order.id})">
+                        <td><strong>${order.orderNumber}</strong></td>
+                        <td>${order.customerName}</td>
+                        <td>${order.pickupAddress}</td>
+                        <td>${order.deliveryAddress}</td>
+                        <td><span class="status-badge status-${order.currentStatus}">${formatStatus(order.currentStatus)}</span></td>
+                        <td>${formatDate(order.createdAt)}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                loading.style.display = 'none';
+                showAlert('Failed to load orders', 'error');
+            }
+        }
+
+        // View Order Details
+        async function viewOrder(orderId) {
+            currentOrderId = orderId;
+            
+            try {
+                // Load order details
+                const orderResponse = await fetch(`${API_BASE_URL}/${orderId}`);
+                const order = await orderResponse.json();
+
+                // Load status history
+                const historyResponse = await fetch(`${API_BASE_URL}/${orderId}/history`);
+                const history = await historyResponse.json();
+
+                // Display order details
+                document.getElementById('orderDetailsContent').innerHTML = `
+                    <div class="detail-item">
+                        <div class="detail-label">Order Number</div>
+                        <div class="detail-value">${order.orderNumber}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Customer Name</div>
+                        <div class="detail-value">${order.customerName}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Pickup Address</div>
+                        <div class="detail-value">${order.pickupAddress}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Delivery Address</div>
+                        <div class="detail-value">${order.deliveryAddress}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Current Status</div>
+                        <div class="detail-value">
+                            <span class="status-badge status-${order.currentStatus}">${formatStatus(order.currentStatus)}</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Created At</div>
+                        <div class="detail-value">${formatDateTime(order.createdAt)}</div>
+                    </div>
+                `;
+
+                // Display status history
+                document.getElementById('statusHistoryContent').innerHTML = history.map(item => `
+                    <div class="timeline-item">
+                        <div class="timeline-status">${formatStatus(item.status)}</div>
+                        <div class="timeline-time">${formatDateTime(item.timestamp)}</div>
+                        ${item.remarks ? `<div class="timeline-remarks">${item.remarks}</div>` : ''}
+                    </div>
+                `).join('');
+
+                // Populate status dropdown with only valid transitions
+                populateStatusDropdown(order.currentStatus);
+
+                // Show modal
+                document.getElementById('orderModal').style.display = 'block';
+            } catch (error) {
+                showAlert('Failed to load order details', 'error');
+            }
+        }
+
+        // Populate status dropdown based on current status
+        function populateStatusDropdown(currentStatus) {
+            const statusSelect = document.getElementById('newStatus');
+            
+            console.log('Populating dropdown for current status:', currentStatus);
+            
+            // Define valid transitions (must match backend logic)
+            const validTransitions = {
+                'CREATED': ['PICKED_UP', 'CANCELLED'],
+                'PICKED_UP': ['IN_TRANSIT', 'CANCELLED'],
+                'IN_TRANSIT': ['OUT_FOR_DELIVERY', 'CANCELLED'],
+                'OUT_FOR_DELIVERY': ['DELIVERED', 'CANCELLED'],
+                'DELIVERED': [],
+                'CANCELLED': []
+            };
+
+            const allowedStatuses = validTransitions[currentStatus] || [];
+            
+            console.log('Allowed transitions:', allowedStatuses);
+            
+            // Clear existing options
+            statusSelect.innerHTML = '<option value="">Select new status...</option>';
+            
+            // If terminal state, show message
+            if (allowedStatuses.length === 0) {
+                statusSelect.innerHTML = '<option value="">No further transitions allowed (Terminal State)</option>';
+                statusSelect.disabled = true;
+                document.querySelector('#updateStatusForm button[type="submit"]').disabled = true;
+                showAlert(`Order is in ${formatStatus(currentStatus)} state. No further status changes allowed.`, 'error');
+                return;
+            }
+            
+            // Enable dropdown
+            statusSelect.disabled = false;
+            document.querySelector('#updateStatusForm button[type="submit"]').disabled = false;
+            
+            // Add only valid transition options
+            allowedStatuses.forEach(status => {
+                const option = document.createElement('option');
+                option.value = status;
+                option.textContent = formatStatus(status);
+                statusSelect.appendChild(option);
+            });
+            
+            console.log('Dropdown populated with', allowedStatuses.length, 'options');
+        }
+
+        // Update Status
+        async function updateStatus(e) {
+            e.preventDefault();
+
+            const newStatusValue = document.getElementById('newStatus').value;
+            
+            if (!newStatusValue) {
+                showAlert('Please select a status', 'error');
+                return;
+            }
+
+            const data = {
+                status: newStatusValue,
+                remarks: document.getElementById('remarks').value || null
+            };
+
+            console.log('Updating order', currentOrderId, 'to status:', newStatusValue);
+            console.log('Request data:', data);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/${currentOrderId}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                console.log('Response status:', response.status);
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Error response:', errorText);
+                    
+                    let errorMessage = `Failed to update status (${response.status})`;
+                    try {
+                        const error = JSON.parse(errorText);
+                        errorMessage = error.message || errorMessage;
+                    } catch (e) {
+                        errorMessage = errorText || errorMessage;
+                    }
+                    
+                    throw new Error(errorMessage);
+                }
+
+                const updatedOrder = await response.json();
+                console.log('Updated order:', updatedOrder);
+                showAlert(`Status updated to ${formatStatus(updatedOrder.currentStatus)} successfully!`, 'success');
+                closeModal();
+                loadOrders();
+            } catch (error) {
+                console.error('Update status error:', error);
+                showAlert(error.message, 'error');
+            }
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+            document.getElementById('updateStatusForm').reset();
+            document.getElementById('newStatus').disabled = false;
+            document.querySelector('#updateStatusForm button[type="submit"]').disabled = false;
+            currentOrderId = null;
+        }
+
+        // Format status
+        function formatStatus(status) {
+            return status.replace(/_/g, ' ');
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        // Format date and time
+        function formatDateTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('orderModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
